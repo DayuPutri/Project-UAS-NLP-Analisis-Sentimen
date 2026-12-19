@@ -1,0 +1,21 @@
+contoh,langkah,hasil
+ulasan asli (train #855),0. Teks asli,mister . ini mahal karena makanan ini makanan yang tidak laku di indonesia mister .
+ulasan asli (train #855),1. Huruf kecil,mister . ini mahal karena makanan ini makanan yang tidak laku di indonesia mister .
+ulasan asli (train #855),2. Samarkan identitas,mister . ini mahal karena makanan ini makanan yang tidak laku di indonesia mister .
+ulasan asli (train #855),3. Tandai batas klausa (|),mister | ini mahal karena makanan ini makanan yang tidak laku di indonesia mister |
+ulasan asli (train #855),4. Buang angka dan simbol,mister | ini mahal karena makanan ini makanan yang tidak laku di indonesia mister |
+ulasan asli (train #855),5. Kurangi huruf berulang,mister | ini mahal karena makanan ini makanan yang tidak laku di indonesia mister |
+ulasan asli (train #855),6. Normalisasi singkatan/slang,mister | ini mahal karena makanan ini makanan yang tidak laku di indonesia mister |
+ulasan asli (train #855),7. Hapus stopword,mister | mahal makanan makanan tidak laku indonesia mister |
+ulasan asli (train #855),8. Tandai negasi,mister | mahal makanan makanan tidak_laku indonesia mister |
+ulasan asli (train #855),9. Hapus penanda klausa = hasil akhir,mister mahal makanan makanan tidak_laku indonesia mister
+kalimat uji buatan,0. Teks asli,"Makanannya GK enak bgt!!! Harga 50rb, tapi tidak murah. Hub 081234567890"
+kalimat uji buatan,1. Huruf kecil,"makanannya gk enak bgt!!! harga 50rb, tapi tidak murah. hub 081234567890"
+kalimat uji buatan,2. Samarkan identitas,"makanannya gk enak bgt!!! harga 50rb, tapi tidak murah. hub <telp>"
+kalimat uji buatan,3. Tandai batas klausa (|),makanannya gk enak bgt | harga 50rb | tapi tidak murah | hub <telp>
+kalimat uji buatan,4. Buang angka dan simbol,makanannya gk enak bgt | harga rb | tapi tidak murah | hub <telp>
+kalimat uji buatan,5. Kurangi huruf berulang,makanannya gk enak bgt | harga rb | tapi tidak murah | hub <telp>
+kalimat uji buatan,6. Normalisasi singkatan/slang,makanannya tidak enak banget | harga rb | tetapi tidak murah | hub <telp>
+kalimat uji buatan,7. Hapus stopword,makanannya tidak enak banget | harga rb | tidak murah | hub <telp>
+kalimat uji buatan,8. Tandai negasi,makanannya tidak_enak banget | harga rb | tidak_murah | hub <telp>
+kalimat uji buatan,9. Hapus penanda klausa = hasil akhir,makanannya tidak_enak banget harga rb tidak_murah hub <telp>

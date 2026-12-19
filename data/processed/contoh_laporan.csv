@@ -1,0 +1,9 @@
+jenis,label,sebelum,sesudah
+Negasi (ulasan negatif),negative,"gue tidak puas sama pelayanan kerja di tempat kemarin , hak-hak karyawan dibatesin banget .",gue tidak_puas sama pelayanan kerja tempat kemarin hak hak karyawan dibatesin banget
+Negasi (ulasan positif) + nama tokoh,positive,"bukan cuma janji , jokowi bisa merealisasikan ucapan nya , salut sama kerja presiden satu itu .",bukan_cuma janji jokowi merealisasikan ucapan salut sama kerja presiden satu
+Emotikon,positive,tempat ternyaman buat tugas ya sudah pasti kfc lenteng agung __laugh__,tempat ternyaman buat tugas pasti kfc lenteng agung __laugh__
+Huruf berulang,negative,"buahahaaa . kemarin kata nya lembaga pemerintah semakin tidak adilan , krisis demokrasi , kok sekarang disanjung",buahaha kemarin kata lembaga pemerintah semakin tidak_adilan krisis demokrasi sekarang disanjung
+Angka,neutral,: sekarang kamu bisa menonton apa saja di genflix selama 24 jam .,sekarang kamu menonton apa genflix selama jam
+Nomor panjang (privasi),neutral,"maaf minimal saya tadi kasih angka nya kurang , ini resi yang benar <nomor> .",maaf minimal tadi kasih angka kurang resi benar <nomor>
+Kata kontras,negative,sumpah tidak rekomendasi sekali rumah sakit ini . percuma dokter bagus tetapi pelayanan sampah,sumpah tidak_rekomendasi sekali rumah sakit percuma dokter bagus pelayanan sampah
+Singkatan (kalimat uji buatan),-,"gk recomended, kurang bersih",tidak_rekomendasi kurang_bersih

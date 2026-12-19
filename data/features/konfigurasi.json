@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "label2id": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true
+  },
+  "jumlah": {
+    "train": 10137,
+    "validation": 1267,
+    "test": 1268
+  },
+  "sklearn": "1.8.0",
+  "pandas": "3.0.2"
+}
