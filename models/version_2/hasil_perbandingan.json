@@ -1,0 +1,12 @@
+{
+    "versi": "2",
+    "jumlah_data_train_awal": 10137,
+    "jumlah_feedback_ditambahkan": 1,
+    "jumlah_data_test": 1268,
+    "accuracy_lama": 0.8848580441640379,
+    "macro_f1_lama": 0.8442153980131781,
+    "accuracy_baru": 0.8856466876971609,
+    "macro_precision_baru": 0.8490652074783402,
+    "macro_recall_baru": 0.8420639102506837,
+    "macro_f1_baru": 0.8454126851758756
+}
