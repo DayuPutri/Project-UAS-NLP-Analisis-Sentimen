@@ -13,15 +13,14 @@ from datetime import datetime
 # 1. MEMUAT MODEL
 # =========================
 
-BASE_DIR = Path(__file__).resolve().parent / "models"
+BASE_DIR = Path(__file__).resolve().parent / "models" / "version_2"
 
-model = joblib.load(BASE_DIR / "linear_svm_model.joblib")
-vectorizer = joblib.load(BASE_DIR / "tfidf_vectorizer.joblib")
-
+model = joblib.load(BASE_DIR / "linear_svm_model_v2.joblib")
+vectorizer = joblib.load(BASE_DIR / "tfidf_vectorizer_v2.joblib")
 LOG_DIR = Path(__file__).resolve().parent / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
-LOG_FILE = LOG_DIR / "riwayat_prediksi.csv"
+LOG_FILE = LOG_DIR / "riwayat_prediksi_bersih.csv"
 
 # =========================
 # 2. KAMUS PREPROCESSING
@@ -163,27 +162,54 @@ def simpan_log(data):
             encoding='utf-8-sig'
         )
 
+
+
+
 def simpan_umpan_balik(id_interaksi, status, koreksi):
     if not LOG_FILE.exists():
         return False
 
-    df_log = pd.read_csv(LOG_FILE)
+    kolom = [
+        "id_interaksi",
+        "waktu",
+        "teks_anonim",
+        "teks_bersih",
+        "prediksi",
+        "waktu_respons_detik",
+        "umpan_balik",
+        "sentimen_koreksi"
+    ]
 
-    cocok = df_log['id_interaksi'] == id_interaksi
+    # Baca CSV dengan header normal terlebih dahulu
+    df_log = pd.read_csv(LOG_FILE, encoding="utf-8-sig")
+
+    # Jika header hilang, baca ulang tanpa menganggap baris pertama sebagai header
+    if "id_interaksi" not in df_log.columns:
+        df_log = pd.read_csv(
+            LOG_FILE,
+            header=None,
+            names=kolom,
+            encoding="utf-8-sig"
+        )
+
+    cocok = df_log["id_interaksi"].astype(str) == str(id_interaksi)
 
     if not cocok.any():
         return False
 
-    df_log.loc[cocok, 'umpan_balik'] = status
-    df_log.loc[cocok, 'sentimen_koreksi'] = koreksi
+    df_log.loc[cocok, "umpan_balik"] = status
+    df_log.loc[cocok, "sentimen_koreksi"] = koreksi
 
     df_log.to_csv(
         LOG_FILE,
         index=False,
-        encoding='utf-8-sig'
+        encoding="utf-8-sig"
     )
 
     return True
+
+
+
 
 # =========================
 # 6. TAMPILAN APLIKASI
@@ -269,52 +295,70 @@ if "hasil_terakhir" in st.session_state:
         f"{hasil['waktu_respons_detik']} detik"
     )
 
-    # =========================
-    # 9. UMPAN BALIK PENGGUNA
-    # =========================
+    
+# =========================
+# 9. UMPAN BALIK PENGGUNA
+# =========================
+
+hasil = st.session_state.get("hasil_terakhir")
+
+if hasil is not None:
 
     st.divider()
     st.subheader("Umpan Balik Pengguna")
-
     st.write("Apakah hasil prediksi sudah sesuai?")
 
-    with st.form("form_umpan_balik"):
+    sudah_dikirim = (
+        st.session_state.get("umpan_balik_terkirim")
+        == hasil["id_interaksi"]
+    )
 
-        status = st.radio(
-            "Pilih jawaban:",
-            ["Benar", "Salah"],
-            horizontal=True
-        )
+    if not sudah_dikirim:
 
-        koreksi = st.selectbox(
-            "Jika salah, pilih sentimen yang benar:",
-            ["Negatif", "Netral", "Positif"]
-        )
+        with st.form("form_umpan_balik"):
 
-        kirim = st.form_submit_button("Kirim Umpan Balik")
-
-        if kirim:
-
-            if status == "Benar":
-                sentimen_koreksi = hasil["prediksi"]
-            else:
-                sentimen_koreksi = koreksi
-
-            berhasil = simpan_umpan_balik(
-                hasil["id_interaksi"],
-                status,
-                sentimen_koreksi
+            status = st.radio(
+                "Pilih jawaban:",
+                ["Benar", "Salah"],
+                horizontal=True
             )
 
-            if berhasil:
-                st.success(
-                    "Terima kasih. Umpan balik berhasil disimpan."
-                )
-                st.session_state["umpan_balik_terkirim"] = (
-                    hasil["id_interaksi"]
-                )
-            else:
-                st.error("Umpan balik gagal disimpan.")
+            pilihan_sentimen = ["Negatif", "Netral", "Positif"]
 
-    if st.session_state.get("umpan_balik_terkirim") == hasil["id_interaksi"]:
-        st.info("Umpan balik untuk prediksi ini sudah dikirim.")
+            koreksi = st.selectbox(
+                "Jika salah, pilih sentimen yang benar:",
+                pilihan_sentimen,
+                index=pilihan_sentimen.index(hasil["prediksi"]),
+                disabled=(status == "Benar")
+            )
+
+            kirim = st.form_submit_button("Kirim Umpan Balik")
+
+            if kirim:
+
+                sentimen_koreksi = (
+                    hasil["prediksi"] if status == "Benar"
+                    else koreksi
+                )
+
+                berhasil = simpan_umpan_balik(
+                    hasil["id_interaksi"],
+                    status,
+                    sentimen_koreksi
+                )
+
+                if berhasil:
+                    st.session_state["umpan_balik_terkirim"] = (
+                        hasil["id_interaksi"]
+                    )
+                    st.success("Umpan balik berhasil disimpan.")
+                    st.rerun()
+                else:
+                    st.error("Umpan balik gagal disimpan.")
+
+    else:
+        st.success("Umpan balik untuk prediksi ini sudah dikirim.")
+
+
+
+    
