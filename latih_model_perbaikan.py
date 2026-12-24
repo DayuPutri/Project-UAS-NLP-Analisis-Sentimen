@@ -98,8 +98,13 @@ log["umpan_balik"] = (
     log["umpan_balik"].astype(str).str.lower().str.strip()
 )
 
+# Hanya umpan balik yang sudah ada saat versi 2 dibuat (20-12-2026 06:37).
+# Umpan balik sesudahnya belum diperiksa, jadi tidak ikut dilatih.
+BATAS_WAKTU = "2026-12-20 06:37:48"
+
 feedback = log[
-    (log["umpan_balik"] == "salah")
+    (log["waktu"].astype(str) <= BATAS_WAKTU)
+    & (log["umpan_balik"] == "salah")
     & (log["sentimen_koreksi"] != log["prediksi"])
     & (log["sentimen_koreksi"].isin(LABEL2ID))
     & (log["teks_bersih"].str.strip() != "")

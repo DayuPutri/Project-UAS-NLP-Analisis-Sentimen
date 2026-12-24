@@ -1,0 +1,6 @@
+jenis_kesalahan,id,label,label_prediksi,text_anon,teks_bersih
+Netral dianggap bersentimen,206,neutral,positive,kebakaran hutan di sumbing meluas,kebakaran hutan sumbing meluas
+Negasi pada kata negatif,1919,positive,negative,tidak keberatan,tidak_keberatan
+Kata kontras (tapi/namun),9837,negative,neutral,bagus tapi ram awal harus di flash lagi .,bagus ram awal harus flash
+Teks sangat pendek (<= 3 kata),2040,positive,negative,teladan,teladan
+Positif dan negatif tertukar (teks panjang),8477,positive,negative,"entah kenapa tidak bisa berpindah dari xiaomi , saya suka bisa layar capture 3 jari itu",entah kenapa tidak_berpindah xiaomi suka layar capture jari

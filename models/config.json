@@ -1,0 +1,45 @@
+{
+  "versi_1": {
+    "model": "Linear SVM",
+    "parameter": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "random_state": 42
+    },
+    "berkas_model": "models/linear_svm_model.joblib",
+    "berkas_vectorizer": "models/tfidf_vectorizer.joblib",
+    "macro_f1_validation": 0.8687,
+    "macro_f1_test": 0.8442
+  },
+  "versi_2": {
+    "keterangan": "Dilatih ulang dengan data train + koreksi pengguna dari logs (latih_model_perbaikan.py)",
+    "berkas_model": "models/version_2/linear_svm_model_v2.joblib",
+    "berkas_vectorizer": "models/version_2/tfidf_vectorizer_v2.joblib",
+    "hasil": "models/version_2/hasil_perbandingan.json"
+  },
+  "versi_aktif_di_app": "versi_2",
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)[<>\\w]+"
+  },
+  "seed": 42,
+  "jumlah_data": {
+    "train": 10137,
+    "validation": 1267,
+    "test": 1268
+  },
+  "versi_pustaka": {
+    "python": "3.13.18",
+    "scikit-learn": "1.8.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4",
+    "joblib": "1.5.3"
+  }
+}
